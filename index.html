@@ -24,13 +24,15 @@ header .contenedor{display:flex;justify-content:space-between;align-items:center
 nav{display:flex;flex-wrap:wrap;gap:2px 18px}
 nav a{text-decoration:none;font-size:.92rem;color:var(--suave);padding:6px 0}
 nav a:hover{color:var(--acento)}
+#idioma{font:600 .8rem var(--mono);background:none;color:var(--texto);border:1px solid var(--linea);border-radius:5px;padding:4px 12px;cursor:pointer;align-self:center}
+#idioma:hover{border-color:var(--acento)}
 
 .hero{background:var(--oscuro);color:#fff;padding:72px 0;
   background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
   background-size:32px 32px}
-.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+.hero h1{font-size:clamp(1.3rem,3.5vw,1.9rem);font-weight:500;line-height:1.3;margin:10px 0 16px;color:#cfdae6}
 .hero p{max-width:600px;color:#cfdae6;font-size:1.08rem}
-.etiqueta{font-family:var(--mono);font-size:.8rem;color:#ffab70}
+.etiqueta{font-size:clamp(2rem,8vw,3.6rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;color:#fff;overflow-wrap:normal}
 .botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .boton{display:inline-block;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid #fff}
 .boton.primario{background:var(--acento);border-color:var(--acento);color:#fff}
@@ -58,8 +60,15 @@ h2::after{content:"";position:absolute;left:0;bottom:-2px;width:56px;height:2px;
 .empresa{color:var(--suave);margin-bottom:6px}
 
 /* Imágenes de proyectos */
-.imagen{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#e6ebf0;color:var(--suave);font-family:var(--mono);font-size:.85rem;border-bottom:1px solid var(--linea)}
-.imagen img{width:100%;height:100%;object-fit:cover}
+.galeria{position:relative;background:#10151b}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista figure{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.pista a{display:block;aspect-ratio:1/1}
+.pista img{width:100%;height:100%;object-fit:contain;display:block}
+.pista figcaption{display:flex;justify-content:space-between;padding:6px 12px;font:.75rem var(--mono);color:#fff;background:var(--oscuro)}
+.flecha{position:absolute;top:calc(50% - 32px);width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#10283f;font-size:1.4rem;line-height:1;cursor:pointer}
+.prev{left:8px}.next{right:8px}
 .proyecto p{font-size:.95rem;color:var(--suave);margin-bottom:8px}
 .proyecto strong{color:var(--texto)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -94,6 +103,7 @@ footer{background:var(--oscuro);color:#9fb3c8;text-align:center;padding:24px 20p
       <a href="#experiencia">Experiencia</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contacto">Contacto</a>
+      <button id="idioma" type="button">EN</button>
     </nav>
   </div>
 </header>
@@ -103,7 +113,7 @@ footer{background:var(--oscuro);color:#9fb3c8;text-align:center;padding:24px 20p
   <div class="contenedor">
     <div class="etiqueta">INGENIERO MECATRÓNICO</div>
     <h1>Diseño de maquinaria para automatización industrial</h1>
-    <p>Soy Jonatan Mendoza. Integro diseño mecánico, eléctrico y control: tableros, servodrives, PLC y robótica colaborativa, hasta la puesta en marcha.</p>
+    <p>Soy Jonatan Mendoza. Me especializo en la integración del diseño mecánico, eléctrico y electrónico, así como de sistemas de control; esto incluye tableros de control, servodrives, PLC, robótica colaborativa y diseño electrónico, hasta la puesta en marcha.</p>
     <div class="botones">
       <a class="boton primario" href="#proyectos">Ver proyectos</a>
       <!-- EDITA: sube tu CV con el nombre cv.pdf junto a este archivo -->
@@ -159,25 +169,43 @@ footer{background:var(--oscuro);color:#9fb3c8;text-align:center;padding:24px 20p
 <section id="proyectos">
   <div class="contenedor">
     <h2>Proyectos</h2>
-    <!-- EDITA: para poner una foto, crea la carpeta img y cambia
-         <div class="imagen">Foto o render 1</div>
-         por
-         <div class="imagen"><img src="img/proyecto1.jpg" alt="Descripción de la máquina"></div> -->
     <div class="rejilla">
       <article class="tarjeta proyecto">
-        <div class="imagen">Foto o render 1</div>
+        <div class="galeria">
+          <div class="pista">
+            <figure><a href="img/demo%20multibrand.jpg" target="_blank" rel="noopener"><img src="img/demo%20multibrand.jpg" alt="Tablero y equipos" loading="lazy"></a><figcaption><span>Tablero y equipos</span><b>1/3</b></figcaption></figure>
+            <figure><a href="img/demo%20multibrand%202.jpg" target="_blank" rel="noopener"><img src="img/demo%20multibrand%202.jpg" alt="Gabinete abierto" loading="lazy"></a><figcaption><span>Gabinete abierto</span><b>2/3</b></figcaption></figure>
+            <figure><a href="img/demo%20multibrand%203.jpg" target="_blank" rel="noopener"><img src="img/demo%20multibrand%203.jpg" alt="Conexiones de campo" loading="lazy"></a><figcaption><span>Conexiones de campo</span><b>3/3</b></figcaption></figure>
+          </div>
+          <button type="button" class="flecha prev" aria-label="Foto anterior">‹</button>
+          <button type="button" class="flecha next" aria-label="Foto siguiente">›</button>
+        </div>
         <div class="relleno"><h3>Gabinete de control multimarca</h3>
           <p>Diseño eléctrico, armado y puesta en marcha de un tablero portátil de entrenamiento y demostración que integra equipos Sick, Lenze y Festo.</p>
           <div class="chips"><span>EtherCAT</span><span>IO-Link</span><span>Gateway</span></div></div>
       </article>
       <article class="tarjeta proyecto">
-        <div class="imagen">Foto o render 2</div>
+        <div class="galeria">
+          <div class="pista">
+            <figure><a href="img/cartesian%20old.jpg" target="_blank" rel="noopener"><img src="img/cartesian%20old.jpg" alt="Antes" loading="lazy"></a><figcaption><span>Antes</span><b>1/2</b></figcaption></figure>
+            <figure><a href="img/cartesian%20new.jpg" target="_blank" rel="noopener"><img src="img/cartesian%20new.jpg" alt="Después" loading="lazy"></a><figcaption><span>Después</span><b>2/2</b></figcaption></figure>
+          </div>
+          <button type="button" class="flecha prev" aria-label="Foto anterior">‹</button>
+          <button type="button" class="flecha next" aria-label="Foto siguiente">›</button>
+        </div>
         <div class="relleno"><h3>Sistema cartesiano de 2 ejes</h3>
           <p>Modernización del control de movimiento con servodrives y motores a paso Festo, para posicionamiento de alta precisión.</p>
           <div class="chips"><span>CODESYS</span><span>CFC · PtP</span><span>FAS</span><span>EtherCAT</span></div></div>
       </article>
       <article class="tarjeta proyecto">
-        <div class="imagen">Foto o render 3</div>
+        <div class="galeria">
+          <div class="pista">
+            <figure><a href="img/cobotica.jpg" target="_blank" rel="noopener"><img src="img/cobotica.jpg" alt="En Expo Manufactura" loading="lazy"></a><figcaption><span>En Expo Manufactura</span><b>1/2</b></figcaption></figure>
+            <figure><a href="img/cobotica%202.jpg" target="_blank" rel="noopener"><img src="img/cobotica%202.jpg" alt="Celda completa" loading="lazy"></a><figcaption><span>Celda completa</span><b>2/2</b></figcaption></figure>
+          </div>
+          <button type="button" class="flecha prev" aria-label="Foto anterior">‹</button>
+          <button type="button" class="flecha next" aria-label="Foto siguiente">›</button>
+        </div>
         <div class="relleno"><h3>Celda robótica colaborativa</h3>
           <p>Puesta en marcha y programación de un UR3e integrado con estación MPS Assembly y conveyor Festo. COBÓTICA, Expo Manufactura 2026, Monterrey.</p>
           <div class="chips"><span>UR3e</span><span>Polyscope 5</span><span>MPS Festo</span></div></div>
@@ -208,5 +236,115 @@ footer{background:var(--oscuro);color:#9fb3c8;text-align:center;padding:24px 20p
 
 <footer>© 2026 Jonatan Ricardo Mendoza · Ingeniero Mecatrónico</footer>
 
+<script>
+// Flechas de las galerías
+document.querySelectorAll(".galeria").forEach(g => {
+  const pista = g.querySelector(".pista");
+  const mover = d => {
+    const total = pista.children.length, ancho = pista.clientWidth;
+    const i = (Math.round(pista.scrollLeft / ancho) + d + total) % total;
+    pista.scrollTo({left: i * ancho, behavior: "smooth"});
+  };
+  g.querySelector(".prev").onclick = () => mover(-1);
+  g.querySelector(".next").onclick = () => mover(1);
+});
+</script>
+<script>
+// Traducciones: "texto en español": "texto en inglés".
+// Si cambias un texto en español en la página, cámbialo también aquí.
+const EN = {
+"Tablero y equipos":"Panel and equipment",
+"Gabinete abierto":"Open cabinet",
+"Conexiones de campo":"Field connections",
+"Antes":"Before",
+"Después":"After",
+"En Expo Manufactura":"At Expo Manufactura",
+"Celda completa":"Full cell",
+"Sobre mí":"About",
+"Experiencia":"Experience",
+"Proyectos":"Projects",
+"Contacto":"Contact",
+"Ingeniero Mecatrónico":"Mechatronics Engineer",
+"INGENIERO MECATRÓNICO":"MECHATRONICS ENGINEER",
+"Diseño de maquinaria para automatización industrial":"Machine design for industrial automation",
+"Soy Jonatan Mendoza. Me especializo en la integración del diseño mecánico, eléctrico y electrónico, así como de sistemas de control; esto incluye tableros de control, servodrives, PLC, robótica colaborativa y diseño electrónico, hasta la puesta en marcha.":"I'm Jonatan Mendoza. I specialize in the integration of mechanical, electrical, and electronic design, as well as control systems; this includes control panels, servo drives, PLCs, collaborative robotics, and electronic design, all the way through to commissioning.",
+"Ver proyectos":"View projects",
+"Descargar CV":"Download CV (Spanish)",
+"ESPECIALIDAD":"SPECIALTY",
+"Diseño mecánico y eléctrico":"Mechanical and electrical design",
+"UBICACIÓN":"LOCATION",
+"Mérida, Yucatán, México":"Mérida, Yucatán, Mexico",
+"ESTADO":"STATUS",
+"Disponible para trabajar":"Available for work",
+"Ingeniero Mecatrónico por la Universidad Anáhuac Mayab, con experiencia en integración industrial con PLC, protocolos de campo, servodrives y robótica colaborativa, además de diseño de PCB y electrónica de potencia. Busco un puesto de diseño de maquinaria (mecánico y eléctrico) en automatización industrial.":"Mechatronics Engineer from Universidad Anáhuac Mayab, with experience in industrial integration using PLCs, fieldbus protocols, servo drives and collaborative robotics, as well as PCB design and power electronics. I am looking for a machine design position (mechanical and electrical) in industrial automation.",
+"Diseño mecánico":"Mechanical design",
+"CAD/CAM: Siemens NX y Fusion 360":"CAD/CAM: Siemens NX and Fusion 360",
+"Impresión 3D técnica (OrcaSlicer, Bambu Studio)":"Engineering 3D printing (OrcaSlicer, Bambu Studio)",
+"Eléctrico y electrónico":"Electrical and electronics",
+"Diseño y armado de tableros":"Control panel design and assembly",
+"Electroneumática (FluidSIM)":"Electropneumatics (FluidSIM)",
+"PCB en KiCad y electrónica de potencia":"PCB design in KiCad and power electronics",
+"Multisim y Proteus":"Multisim and Proteus",
+"Automatización":"Automation",
+"PLC Festo y Allen-Bradley (CODESYS, FST)":"Festo and Allen-Bradley PLCs (CODESYS, FST)",
+"Servodrives, motores a paso y UR3e":"Servo drives, stepper motors and UR3e",
+"Software y datos":"Software and data",
+"C/C++ y ESP32-S3":"C/C++ and ESP32-S3",
+"Idiomas":"Languages",
+"Español (nativo)":"Spanish (native)",
+"Inglés (C1)":"English (C1)",
+"Experiencia y formación":"Experience and education",
+"Feb 2026 – Dic 2026":"Feb 2026 – Dec 2026",
+"Practicante de Ingeniería":"Engineering Intern",
+"Diseño y armado de gabinete semi-industrial portátil multimarca (Sick, Lenze y Festo).":"Designed and built a portable, semi-industrial, multi-brand control cabinet (Sick, Lenze and Festo).",
+"Actualización de un sistema cartesiano de dos ejes para estación MPS universitaria.":"Upgraded a two-axis Cartesian system for a university MPS station.",
+"Scripts en Python para automatizar reportes de inventario y ventas, reduciendo tiempos y errores.":"Wrote Python scripts to automate inventory and sales reports, reducing time and errors.",
+"Personalización de Odoo y control de inventarios.":"Customized Odoo and managed inventory control.",
+"Ene 2025 – Ene 2026":"Jan 2025 – Jan 2026",
+"Técnico de Laboratorio de Automatización":"Automation Lab Technician",
+"Mantenimiento preventivo y correctivo, diagnóstico de fallas y calibración de estaciones MPS Festo y circuitos electroneumáticos.":"Preventive and corrective maintenance, troubleshooting and calibration of Festo MPS stations and electropneumatic circuits.",
+"Ingeniería Mecatrónica":"B.S. in Mechatronics Engineering",
+"Gabinete de control multimarca":"Multi-brand control cabinet",
+"Diseño eléctrico, armado y puesta en marcha de un tablero portátil de entrenamiento y demostración que integra equipos Sick, Lenze y Festo.":"Electrical design, assembly and commissioning of a portable training and demo panel integrating Sick, Lenze and Festo equipment.",
+"Sistema cartesiano de 2 ejes":"2-axis Cartesian system",
+"Modernización del control de movimiento con servodrives y motores a paso Festo, para posicionamiento de alta precisión.":"Motion control upgrade with Festo servo drives and stepper motors for high-precision positioning.",
+"Celda robótica colaborativa":"Collaborative robot cell",
+"Puesta en marcha y programación de un UR3e integrado con estación MPS Assembly y conveyor Festo. COBÓTICA, Expo Manufactura 2026, Monterrey.":"Commissioning and programming of a UR3e integrated with a Festo MPS Assembly station and conveyor. COBÓTICA, Expo Manufactura 2026, Monterrey.",
+"Otros proyectos":"Other projects",
+"AGV con brazo robótico de 5 GDL":"AGV with 5-DOF robotic arm",
+"Manipulador de 5 grados de libertad sobre una plataforma móvil de tracción diferencial.":"Five-degree-of-freedom manipulator on a differential-drive mobile platform.",
+"Variador trifásico para motor BLDC":"Three-phase drive for BLDC motor",
+"Electrónica de potencia y control, con bus DC de 48 V y convertidores DC-DC aislados.":"Power and control electronics, with a 48 V DC bus and isolated DC-DC converters.",
+"Cohetería experimental · ENMICE 2025":"Experimental rocketry · ENMICE 2025",
+"Liderazgo en diseño mecánico y manufactura del fuselaje y soportes internos.":"Led the mechanical design and manufacturing of the airframe and internal supports.",
+"CanSat · 2.º lugar nacional UNAM 2023":"CanSat · 2nd place nationally, UNAM 2023",
+"Liderazgo en diseño mecánico, descenso por autorrotación y liberación de carga útil.":"Led the mechanical design: autorotation descent and payload release.",
+"¿Tienes una vacante o un proyecto de automatización? Escríbeme.":"Do you have an opening or an automation project? Get in touch.",
+"CORREO":"EMAIL",
+"© 2026 Jonatan Ricardo Mendoza · Ingeniero Mecatrónico":"© 2026 Jonatan Ricardo Mendoza · Mechatronics Engineer"
+};
+const textos = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const n = walker.currentNode, es = n.nodeValue.trim();
+  if (EN[es]) textos.push([n, n.nodeValue, n.nodeValue.replace(es, () => EN[es])]);
+}
+const boton = document.getElementById("idioma");
+const tituloES = document.title;
+function idioma(l) {
+  const en = l === "en";
+  textos.forEach(([n, es, ing]) => n.nodeValue = en ? ing : es);
+  document.documentElement.lang = l;
+  document.title = en ? "Jonatan Ricardo Mendoza | Mechatronics Engineer" : tituloES;
+  boton.textContent = en ? "ES" : "EN";
+  boton.setAttribute("aria-label", en ? "Ver en español" : "View in English");
+  try { localStorage.setItem("idioma", l); } catch (e) {}
+}
+boton.addEventListener("click", () => idioma(document.documentElement.lang === "es" ? "en" : "es"));
+let guardado;
+try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+const pedido = new URLSearchParams(location.search).get("lang") || guardado;
+idioma(pedido === "en" ? "en" : "es");
+</script>
 </body>
 </html>
