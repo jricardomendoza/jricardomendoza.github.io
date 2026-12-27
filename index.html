@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonatan Ricardo Mendoza | Ingeniero Mecatrónico</title>
+<meta name="description" content="Ingeniero Mecatrónico. Diseño mecánico y eléctrico de maquinaria para automatización industrial.">
+<style>
+:root{
+  --fondo:#f4f6f8; --panel:#fff; --texto:#15202b; --suave:#556270;
+  --linea:#d5dce3; --acento:#b84a00; --oscuro:#10283f;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;overflow-wrap:anywhere}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.contenedor{max-width:1040px;margin:auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--linea)}
+header .contenedor{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;padding-top:10px;padding-bottom:10px}
+.marca{font-weight:700;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+nav a{text-decoration:none;font-size:.92rem;color:var(--suave);padding:6px 0}
+nav a:hover{color:var(--acento)}
+
+.hero{background:var(--oscuro);color:#fff;padding:72px 0;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:32px 32px}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+.hero p{max-width:600px;color:#cfdae6;font-size:1.08rem}
+.etiqueta{font-family:var(--mono);font-size:.8rem;color:#ffab70}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.boton{display:inline-block;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid #fff}
+.boton.primario{background:var(--acento);border-color:var(--acento);color:#fff}
+
+/* Cajetín de plano */
+.cajetin{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border:1px solid #6d859d;font-family:var(--mono);font-size:.82rem}
+.cajetin div{padding:10px 14px;border-right:1px solid #6d859d}
+.cajetin div:last-child{border-right:0}
+.cajetin span{display:block;color:#9fb3c8;font-size:.7rem}
+
+section{padding:64px 0}
+section:nth-of-type(even){background:var(--panel)}
+h2{font-size:1.75rem;margin-bottom:28px;padding-bottom:10px;border-bottom:2px solid var(--linea);position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:-2px;width:56px;height:2px;background:var(--acento)}
+
+.rejilla{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
+.tarjeta{background:var(--panel);border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.relleno{padding:20px}
+.tarjeta h3{font-size:1.08rem;margin-bottom:8px}
+.tarjeta ul,.puesto ul{padding-left:18px;color:var(--suave)}
+.intro{max-width:700px;margin-bottom:28px}
+
+.puesto{display:grid;grid-template-columns:200px 1fr;gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--linea)}
+.puesto .fecha{font-family:var(--mono);font-size:.85rem;color:var(--acento)}
+.empresa{color:var(--suave);margin-bottom:6px}
+
+/* Imágenes de proyectos */
+.imagen{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#e6ebf0;color:var(--suave);font-family:var(--mono);font-size:.85rem;border-bottom:1px solid var(--linea)}
+.imagen img{width:100%;height:100%;object-fit:cover}
+.proyecto p{font-size:.95rem;color:var(--suave);margin-bottom:8px}
+.proyecto strong{color:var(--texto)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-family:var(--mono);font-size:.75rem;border:1px solid var(--linea);border-radius:4px;padding:2px 8px}
+
+.contacto{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.contacto a{display:block;padding:18px;border:1px solid var(--linea);border-radius:10px;background:var(--panel);text-decoration:none}
+.contacto a:hover{border-color:var(--acento)}
+.contacto span{display:block;font-family:var(--mono);font-size:.75rem;color:var(--acento)}
+
+footer{background:var(--oscuro);color:#9fb3c8;text-align:center;padding:24px 20px;font-size:.85rem}
+
+@media (max-width:760px){
+  .rejilla,.contacto,.cajetin{grid-template-columns:1fr}
+  .cajetin div{border-right:0;border-bottom:1px solid #6d859d}
+  .cajetin div:last-child{border-bottom:0}
+  .puesto{grid-template-columns:1fr}
+  .hero{padding:48px 0}
+  section{padding:48px 0}
+  header{position:static}
+  html{scroll-padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a class="marca" href="#inicio">Jonatan Ricardo Mendoza</a>
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="contenedor">
+    <div class="etiqueta">INGENIERO MECATRÓNICO</div>
+    <h1>Diseño de maquinaria para automatización industrial</h1>
+    <p>Soy Jonatan Mendoza. Integro diseño mecánico, eléctrico y control: tableros, servodrives, PLC y robótica colaborativa, hasta la puesta en marcha.</p>
+    <div class="botones">
+      <a class="boton primario" href="#proyectos">Ver proyectos</a>
+      <!-- EDITA: sube tu CV con el nombre cv.pdf junto a este archivo -->
+      <a class="boton" href="cv.pdf" download>Descargar CV</a>
+    </div>
+    <div class="cajetin">
+      <div><span>ESPECIALIDAD</span>Diseño mecánico y eléctrico</div>
+      <div><span>UBICACIÓN</span>Mérida, Yucatán, México</div>
+      <div><span>ESTADO</span>Disponible para trabajar</div>
+    </div>
+  </div>
+</div>
+
+<section id="sobre-mi">
+  <div class="contenedor">
+    <h2>Sobre mí</h2>
+    <p class="intro">Ingeniero Mecatrónico por la Universidad Anáhuac Mayab, con experiencia en integración industrial con PLC, protocolos de campo, servodrives y robótica colaborativa, además de diseño de PCB y electrónica de potencia. Busco un puesto de diseño de maquinaria (mecánico y eléctrico) en automatización industrial.</p>
+    <div class="rejilla">
+      <div class="tarjeta relleno"><h3>Diseño mecánico</h3>
+        <ul><li>CAD/CAM: Siemens NX y Fusion 360</li><li>Impresión 3D técnica (OrcaSlicer, Bambu Studio)</li></ul></div>
+      <div class="tarjeta relleno"><h3>Eléctrico y electrónico</h3>
+        <ul><li>Diseño y armado de tableros</li><li>Electroneumática (FluidSIM)</li><li>PCB en KiCad y electrónica de potencia</li><li>Multisim y Proteus</li></ul></div>
+      <div class="tarjeta relleno"><h3>Automatización</h3>
+        <ul><li>PLC Festo y Allen-Bradley (CODESYS, FST)</li><li>Ladder, ST, SFC, CFC</li><li>EtherCAT, IO-Link, Modbus TCP/RTU, TCP/IP</li><li>Servodrives, motores a paso y UR3e</li></ul></div>
+      <div class="tarjeta relleno"><h3>Software y datos</h3>
+        <ul><li>Python (Pandas, NumPy, Scikit-learn, OpenCV)</li><li>C/C++ y ESP32-S3</li><li>Odoo ERP</li></ul></div>
+      <div class="tarjeta relleno"><h3>Idiomas</h3>
+        <ul><li>Español (nativo)</li><li>Inglés (C1)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="contenedor">
+    <h2>Experiencia y formación</h2>
+        <article class="puesto">
+      <div class="fecha">Feb 2026 – Dic 2026</div>
+      <div><h3>Practicante de Ingeniería</h3><p class="empresa">Eduteknik y Automatización · Mérida</p>
+        <ul><li>Diseño y armado de gabinete semi-industrial portátil multimarca (Sick, Lenze y Festo).</li><li>Actualización de un sistema cartesiano de dos ejes para estación MPS universitaria.</li><li>Scripts en Python para automatizar reportes de inventario y ventas, reduciendo tiempos y errores.</li><li>Personalización de Odoo y control de inventarios.</li></ul></div>
+    </article>
+    <article class="puesto">
+      <div class="fecha">Ene 2025 – Ene 2026</div>
+      <div><h3>Técnico de Laboratorio de Automatización</h3><p class="empresa">Universidad Anáhuac Mayab · Mérida</p>
+        <ul><li>Mantenimiento preventivo y correctivo, diagnóstico de fallas y calibración de estaciones MPS Festo y circuitos electroneumáticos.</li></ul></div>
+    </article>
+    <article class="puesto">
+      <div class="fecha">2022 – 2026</div>
+      <div><h3>Ingeniería Mecatrónica</h3><p class="empresa">Universidad Anáhuac Mayab · Mérida</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="contenedor">
+    <h2>Proyectos</h2>
+    <!-- EDITA: para poner una foto, crea la carpeta img y cambia
+         <div class="imagen">Foto o render 1</div>
+         por
+         <div class="imagen"><img src="img/proyecto1.jpg" alt="Descripción de la máquina"></div> -->
+    <div class="rejilla">
+      <article class="tarjeta proyecto">
+        <div class="imagen">Foto o render 1</div>
+        <div class="relleno"><h3>Gabinete de control multimarca</h3>
+          <p>Diseño eléctrico, armado y puesta en marcha de un tablero portátil de entrenamiento y demostración que integra equipos Sick, Lenze y Festo.</p>
+          <div class="chips"><span>EtherCAT</span><span>IO-Link</span><span>Gateway</span></div></div>
+      </article>
+      <article class="tarjeta proyecto">
+        <div class="imagen">Foto o render 2</div>
+        <div class="relleno"><h3>Sistema cartesiano de 2 ejes</h3>
+          <p>Modernización del control de movimiento con servodrives y motores a paso Festo, para posicionamiento de alta precisión.</p>
+          <div class="chips"><span>CODESYS</span><span>CFC · PtP</span><span>FAS</span><span>EtherCAT</span></div></div>
+      </article>
+      <article class="tarjeta proyecto">
+        <div class="imagen">Foto o render 3</div>
+        <div class="relleno"><h3>Celda robótica colaborativa</h3>
+          <p>Puesta en marcha y programación de un UR3e integrado con estación MPS Assembly y conveyor Festo. COBÓTICA, Expo Manufactura 2026, Monterrey.</p>
+          <div class="chips"><span>UR3e</span><span>Polyscope 5</span><span>MPS Festo</span></div></div>
+      </article>
+    </div>
+    <h3 style="margin:36px 0 16px">Otros proyectos</h3>
+    <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="tarjeta relleno"><h3>AGV con brazo robótico de 5 GDL</h3><p>Manipulador de 5 grados de libertad sobre una plataforma móvil de tracción diferencial.</p></div>
+      <div class="tarjeta relleno"><h3>Variador trifásico para motor BLDC</h3><p>Electrónica de potencia y control, con bus DC de 48 V y convertidores DC-DC aislados.</p></div>
+      <div class="tarjeta relleno"><h3>Cohetería experimental · ENMICE 2025</h3><p>Liderazgo en diseño mecánico y manufactura del fuselaje y soportes internos.</p></div>
+      <div class="tarjeta relleno"><h3>CanSat · 2.º lugar nacional UNAM 2023</h3><p>Liderazgo en diseño mecánico, descenso por autorrotación y liberación de carga útil.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contenedor">
+    <h2>Contacto</h2>
+    <p class="intro">¿Tienes una vacante o un proyecto de automatización? Escríbeme.</p>
+        <div class="contacto">
+      <a href="mailto:jricardomc2004@gmail.com"><span>CORREO</span>jricardomc2004@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonatan-ricardo-mendoza-859aa12a8" target="_blank" rel="noopener"><span>LINKEDIN</span>Jonatan Ricardo Mendoza</a>
+            <a href="https://wa.me/525628517354" target="_blank" rel="noopener"><span>WHATSAPP</span>+52 56 2851 7354</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Jonatan Ricardo Mendoza · Ingeniero Mecatrónico</footer>
+
+</body>
+</html>
