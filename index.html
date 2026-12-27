@@ -116,8 +116,8 @@ footer{background:var(--oscuro);color:#9fb3c8;text-align:center;padding:24px 20p
     <p>Soy Jonatan Mendoza. Me especializo en la integración del diseño mecánico, eléctrico y electrónico, así como de sistemas de control; esto incluye tableros de control, servodrives, PLC, robótica colaborativa y diseño electrónico, hasta la puesta en marcha.</p>
     <div class="botones">
       <a class="boton primario" href="#proyectos">Ver proyectos</a>
-      <!-- EDITA: sube tu CV con el nombre cv.pdf junto a este archivo -->
-      <a class="boton" href="cv.pdf" download>Descargar CV</a>
+      <!-- Español: cv.pdf · Inglés: resume.pdf (ambos junto a este archivo) -->
+      <a class="boton" id="cv" href="cv.pdf" download>Descargar CV</a>
     </div>
     <div class="cajetin">
       <div><span>ESPECIALIDAD</span>Diseño mecánico y eléctrico</div>
@@ -269,7 +269,7 @@ const EN = {
 "Diseño de maquinaria para automatización industrial":"Machine design for industrial automation",
 "Soy Jonatan Mendoza. Me especializo en la integración del diseño mecánico, eléctrico y electrónico, así como de sistemas de control; esto incluye tableros de control, servodrives, PLC, robótica colaborativa y diseño electrónico, hasta la puesta en marcha.":"I'm Jonatan Mendoza. I specialize in the integration of mechanical, electrical, and electronic design, as well as control systems; this includes control panels, servo drives, PLCs, collaborative robotics, and electronic design, all the way through to commissioning.",
 "Ver proyectos":"View projects",
-"Descargar CV":"Download CV (Spanish)",
+"Descargar CV":"Download resume",
 "ESPECIALIDAD":"SPECIALTY",
 "Diseño mecánico y eléctrico":"Mechanical and electrical design",
 "UBICACIÓN":"LOCATION",
@@ -336,6 +336,7 @@ function idioma(l) {
   textos.forEach(([n, es, ing]) => n.nodeValue = en ? ing : es);
   document.documentElement.lang = l;
   document.title = en ? "Jonatan Ricardo Mendoza | Mechatronics Engineer" : tituloES;
+  document.getElementById("cv").href = en ? "resume.pdf" : "cv.pdf";
   boton.textContent = en ? "ES" : "EN";
   boton.setAttribute("aria-label", en ? "Ver en español" : "View in English");
   try { localStorage.setItem("idioma", l); } catch (e) {}
